@@ -142,7 +142,9 @@ def build_condition_notes(row: dict) -> str:
     # Chassis
     chassis_map = {"A": "Chassis in excellent used condition, with light signs of normal use.",
                    "B": "Minor scuffs on chassis — normal use.",
-                   "C": "Chassis has dents or cracks."}
+                   # C covers anything from heavy wear to cracks; the photo notes that
+                   # follow say which, so never claim cracks the photos do not show.
+                   "C": "Chassis shows visible wear."}
     cg = row.get("chassis_grade", "")
     if cg in chassis_map:
         parts.append(chassis_map[cg])
